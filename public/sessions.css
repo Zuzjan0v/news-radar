@@ -1,0 +1,29 @@
+.sessions-page {padding:0}
+.sessions-shell {max-width:960px;margin:0 auto;padding:24px 28px 32px}
+.sessions-header {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px;color:var(--muted)}
+.sessions-brand {display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text)}
+.sessions-header time {font-variant-numeric:tabular-nums;font-size:13px;text-align:right}
+.session-intro {color:var(--muted);margin:10px 0 22px}
+.zone-field {display:block;max-width:340px}
+.zone-field select {display:block;width:100%;margin-top:7px}
+#zone-offset {margin:8px 0 24px}
+#zone-offset {min-height:21px}
+#session-markets {min-height:600px}
+.market-session {border-top:1px solid var(--border);padding:24px 0}
+.market-heading {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.market-heading p {color:var(--muted);margin-top:4px;font-size:13px}
+.session-status {white-space:nowrap;font-size:12px;border:1px solid var(--border);border-radius:6px;padding:4px 10px;color:var(--muted)}
+.session-status.is-open {color:var(--accent);border-color:#416758}
+.session-next {display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin:20px 0 14px}
+.session-countdown {font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-weight:600}
+.session-next-label {color:var(--muted);font-size:13px}
+.session-date {color:var(--muted);font-size:13px;margin-bottom:8px}
+.session-hours {display:flex;flex-wrap:wrap;gap:8px 24px;font-size:20px;font-variant-numeric:tabular-nums}
+.session-exchange-hours {color:var(--muted);font-size:12px;margin:8px 0}
+.session-note {color:var(--muted);font-size:12px;max-width:70ch}
+.session-note a,.session-footer a {text-decoration:underline;text-underline-offset:3px}
+.crypto-session {border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:24px 0;display:flex;gap:20px;align-items:center;justify-content:space-between}
+.crypto-session p {font-size:13px;color:var(--muted);margin-top:6px;max-width:55ch}
+.session-footer {color:var(--muted);font-size:12px;max-width:75ch;margin-top:24px}
+.session-footer p+p {margin-top:10px}
+@media(max-width:480px){.sessions-shell {padding:20px 18px}.sessions-header {align-items:flex-start;margin-bottom:28px}.sessions-brand {font-size:13px}.sessions-header time {max-width:130px;font-size:12px}.session-countdown {font-size:25px}.session-hours {font-size:18px}.market-heading {gap:8px}.market-heading h2 {font-size:17px}}

@@ -1,0 +1,72 @@
+.calendar-page {padding:0}
+.calendar-shell {max-width:1120px;margin:0 auto;padding:28px 32px 40px}
+.calendar-header {display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px;font-size:13px}
+.calendar-brand {display:flex;align-items:center;gap:10px;font-weight:600}
+.calendar-heading {display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:24px}
+.calendar-heading p,.calendar-section-heading p {color:var(--muted);font-size:13px;margin-top:8px}
+.calendar-toolbar {display:flex;align-items:flex-end;gap:24px;margin-bottom:12px}
+.calendar-toolbar>label {min-width:260px;max-width:340px}
+.calendar-toolbar .help {margin:0 0 9px}
+.calendar-message {font-size:13px;color:var(--accent);min-height:24px;margin-bottom:14px;overflow-wrap:anywhere}
+.calendar-message.error {color:var(--warning)}
+.calendar-tabs {display:flex;gap:6px;padding:5px;border:1px solid var(--border);border-radius:10px;background:var(--panel);margin-bottom:28px}
+.calendar-tabs button {flex:1;min-height:44px;border:0;border-radius:6px;padding:8px 12px;background:transparent;color:var(--muted);font-weight:500;font-size:13px}
+.calendar-tabs button[aria-pressed=true] {background:var(--raised);color:var(--accent)}
+.calendar-tabs button:hover {color:var(--text)}
+.calendar-section-heading {margin-bottom:22px}
+.calendar-section-heading h2,.calendar-panel>h2 {font-size:20px}
+.calendar-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.calendar-filters select,.calendar-toolbar select {width:100%;margin-top:7px}
+.calendar-list {border-top:1px solid var(--border);min-height:260px}
+.calendar-day {padding:20px 0 10px;font-size:14px;color:var(--muted);font-weight:500}
+.calendar-event {display:grid;grid-template-columns:88px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--border)}
+.calendar-event-time {font-variant-numeric:tabular-nums;font-size:17px;font-weight:600}
+.calendar-event-time small {display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:3px}
+.calendar-event h3 {font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.calendar-event-meta {display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--muted);margin:5px 0 9px}
+.event-impact {color:var(--warning)}
+.event-impact.high {color:var(--priority)}
+.event-values {display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);font-size:12px}
+.event-values strong {font-weight:500;color:var(--text);font-variant-numeric:tabular-nums}
+.calendar-empty {padding:32px 0;color:var(--muted);font-size:13px;max-width:70ch}
+.calendar-footnote,.calendar-footer {font-size:12px;line-height:1.75;color:var(--muted);max-width:80ch}
+.calendar-footnote {margin-top:20px}
+.calendar-source-link {display:inline-block;font-size:12px;margin-top:12px}
+.calendar-footer {margin-top:32px;border-top:1px solid var(--border);padding-top:20px}
+.calendar-footer p+p {margin-top:8px}
+.watchlist-form {display:flex;align-items:flex-end;gap:12px}
+.watchlist-form label {flex:1;min-width:0}
+.watchlist-form input {width:100%;margin-top:7px}
+.earnings-row {display:grid;grid-template-columns:85px minmax(0,1fr) minmax(170px,.7fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--border);align-items:start}
+.earnings-ticker {font-size:16px;font-weight:650;color:var(--accent);overflow-wrap:anywhere}
+.earnings-row h3 {font-size:15px;overflow-wrap:anywhere}
+.earnings-row p {font-size:12px;color:var(--muted);margin-top:4px}
+.earnings-date {font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.earnings-status {display:inline-block;font-size:11px;font-weight:500;color:var(--warning);margin-top:7px}
+.earnings-status.confirmed {color:var(--accent)}
+.alerts-form {display:grid;gap:22px;max-width:520px;margin:24px 0 30px}
+.alerts-form>label:not(.check-line) {max-width:260px}
+.alerts-form select {margin-top:7px}
+.alerts-form fieldset {border:1px solid var(--border);border-radius:8px;padding:16px;display:grid;gap:12px;margin:0}
+.alerts-form legend {font-size:12px;color:var(--muted);padding:0 6px}
+.alerts-form>.button {justify-self:start}
+.notification-permission {border-top:1px solid var(--border);padding-top:24px;max-width:75ch}
+.notification-actions {display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.next-openings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid var(--border);padding-top:24px;margin-top:26px}
+.next-openings p {color:var(--muted);font-size:13px;margin-top:8px}
+.calendar-page .toast {bottom:20px}
+@media(max-width:650px){.calendar-shell{padding:20px 18px 30px}.calendar-header{margin-bottom:26px}.calendar-heading{align-items:flex-start;flex-direction:column;gap:16px}.calendar-heading h1{font-size:25px}.calendar-toolbar{align-items:stretch;flex-direction:column;gap:6px}.calendar-toolbar>label{min-width:0;max-width:none}.calendar-tabs{gap:2px;padding:4px}.calendar-tabs button{font-size:11px;padding:8px 4px}.calendar-filters{grid-template-columns:1fr 1fr;gap:12px}.calendar-filters>label:first-child{grid-column:1/-1}.calendar-event{grid-template-columns:65px minmax(0,1fr);gap:12px}.calendar-event-time{font-size:15px}.calendar-event h3{font-size:14px}.event-values{gap:6px 14px}.watchlist-form{flex-direction:column;align-items:stretch}.earnings-row{grid-template-columns:64px minmax(0,1fr);gap:8px 12px}.earnings-row>div:last-child{grid-column:2}.earnings-ticker{font-size:14px}.notification-actions{display:grid}.next-openings{grid-template-columns:1fr}.calendar-heading>.button{width:100%}}
+/* Motion follows interaction, with the operating terminal palette preserved. */
+.calendar-tabs button {transition:background .18s ease,color .18s ease,transform .18s ease}
+.calendar-tabs button:active {transform:translateY(1px)}
+.calendar-panel {animation:calendar-reveal .24s cubic-bezier(.16,1,.3,1)}
+.calendar-event,.earnings-row {transition:background .18s ease}
+.calendar-event:hover,.earnings-row:hover {background:var(--panel)}
+.calendar-heading h1 {letter-spacing:-.03em}
+@keyframes calendar-reveal {from{opacity:.65;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.calendar-panel{animation:none}.calendar-tabs button,.calendar-event,.earnings-row{transition:none}}
+/* Reader redesign: underline tabs like the feed and settings */
+.calendar-tabs {gap:22px;padding:0;border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent}
+.calendar-tabs button {flex:0 0 auto;border-radius:0;padding:8px 0;font-size:15px;border-bottom:2px solid transparent}
+.calendar-tabs button[aria-pressed=true] {background:transparent;color:var(--accent);border-bottom-color:var(--accent)}
+.calendar-tabs button {transition:color .2s ease,border-color .3s var(--ease-out,ease)}

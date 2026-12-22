@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Личный новостной терминал: темы, сводки и графики TradingView.">
+  <meta name="theme-color" content="#1d1915">
+  <meta name="radar-token" content="__RADAR_TOKEN__">
+  <title>News Radar — личный терминал</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/json" id="initial-data">__INITIAL_DATA__</script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к новостям</a>
+  <div class="rays" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <div class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Навигация">
+      <a class="brand" href="#feed"><img src="/favicon.svg" width="34" height="34" alt=""><span>News Radar<span class="brand-sub">Личный терминал</span></span></a>
+      <nav class="primary-nav" aria-label="Разделы">
+        <a href="#feed" data-view="feed"><span data-icon="feed"></span>Лента<span id="nav-count" class="nav-count">0</span></a>
+        <a href="#summary" data-view="summary"><span data-icon="summary"></span>Сводки</a>
+        <a href="/calendar" id="calendar-window" target="_blank" rel="noopener"><span data-icon="calendar"></span>Календарь</a>
+        <a href="/sessions" id="sessions-window" target="_blank" rel="noopener"><span data-icon="globe"></span>Сессии бирж<span data-icon="popout"></span></a>
+      </nav>
+      <div class="sidebar-label"><span>Мои темы</span><a href="#settings" aria-label="Настроить темы"><span data-icon="plus"></span></a></div>
+      <nav id="topic-nav" class="topic-nav" aria-label="Темы новостей"></nav>
+      <div class="sidebar-bottom">
+        <div class="storage-note"><span data-icon="lock"></span><span>Данные на вашем ПК<small>Локальная база · SQLite</small></span></div>
+        <a class="settings-link" href="#settings" data-view="settings"><span data-icon="settings"></span>Настройки</a>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="connection"><span class="status-dot" id="connection-dot"></span><span id="connection-text">Подключение…</span></div>
+        <div class="header-actions"><a id="next-event" class="next-event" href="/calendar" target="_blank" rel="noopener" hidden></a><button id="notify-btn" class="icon-button" aria-label="Включить уведомления" title="Уведомления"><span data-icon="bell"></span></button><time id="clock"></time><span class="local-badge">LOCAL</span></div>
+      </header>
+      <div class="content-grid">
+        <main id="main" tabindex="-1">
+          <section id="feed-view" class="view">
+            <div class="page-heading feed-heading"><h1>Лента</h1><span id="live-feed-state" class="live-state"><span class="status-dot online"></span>Обновляется сама</span></div>
+            <div id="stream-alert" class="stream-alert" role="status"></div>
+            <section id="away-card" class="away-card" aria-label="Пока вас не было" hidden></section>
+            <section id="watch-strip" class="watch-strip" aria-label="Сейчас важно" hidden></section>
+            <div class="feed-tools">
+              <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Поиск в новостях" aria-label="Поиск в новостях" autocomplete="off"><kbd>/</kbd></label>
+              <button id="star-filter" class="icon-button" aria-label="Показать избранное" aria-pressed="false" title="Избранное"><span data-icon="star"></span></button>
+              <button id="pause-btn" class="icon-button" aria-pressed="false" title="Пауза ленты" aria-label="Пауза ленты"><span data-icon="pause"></span><span class="sr-only">Пауза ленты</span></button>
+              <details class="view-menu"><summary class="icon-button" title="Вид и обновление" aria-label="Вид и обновление"><span data-icon="settings"></span></summary><div class="view-menu-panel">
+                <label class="check-line long"><input id="compact-view" type="checkbox"> Компактный вид: только заголовки и время</label>
+                <label class="check-line long stream-only-control"><input id="stream-only" type="checkbox"> Только Benzinga, без RSS <span class="sr-only">RSS скрыты</span></label>
+                <label class="translation-model-label" data-no-i18n>Язык · Language · Sprache<select id="ui-lang"><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option></select></label><label class="translation-model-label">Анимации<select id="motion-level"><option value="max">Максимум</option><option value="rich">Выразительные</option><option value="calm">Спокойные</option><option value="off">Выключены</option></select></label>
+                <label class="translation-model-label">Качество перевода<select id="translation-model"><option value="qwen3.5:9b">Точный · Qwen 9B</option><option value="qwen3.6:35b">Большая модель · Qwen 35B (медленнее)</option></select></label>
+                <button id="refresh-btn" class="button secondary" aria-label="Проверить источники сейчас"><span data-icon="refresh"></span><span>Проверить источники сейчас</span></button>
+                <a href="#settings" class="inline-link" data-settings-open="delivery">Источники и скорость доставки</a>
+              </div></details>
+            </div>
+            <div class="filter-bar"><div id="feed-filters" class="chips"><button data-topic="" class="chip active">Все новости</button><button data-topic="tracked" class="chip">Мои темы</button></div></div>
+            <div class="feed-meta"><span id="feed-caption">Загружаем новости…</span><span>Сначала новые</span></div>
+            <button id="new-news" class="new-news" hidden></button>
+            <div id="feed-list" aria-label="Новости"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+            <button id="load-more" class="button secondary load-more" hidden>Загрузить ещё</button>
+          </section>
+
+          <section id="summary-view" class="view" hidden>
+            <div class="page-heading"><div><h1>Сводки</h1><p>Главное за выбранное время, со ссылками на новости.</p></div><span class="heading-icon" data-icon="summary"></span></div>
+            <section class="reactions" id="reactions" aria-labelledby="reactions-title"><div class="reactions-head"><h2 id="reactions-title">Что двигало рынок</h2><div class="segments reactions-period" role="group" aria-label="Период"><button type="button" data-days="1">Сутки</button><button type="button" data-days="7" class="active">Неделя</button></div></div><p class="help">Новости по вашим активам, после которых цена сдвинулась сильнее всего за 15 минут и за час. Одна история от разных источников считается один раз. «Вместе с» — сколько других новостей об активе вышло в те же ±15 минут: чем больше, тем меньше уверенности, что двигала именно эта.</p><div id="reactions-list" aria-live="polite"><p class="help">Откройте этот раздел, чтобы посчитать.</p></div></section>
+            <div class="summary-controls">
+              <section class="summary-period-section" aria-labelledby="summary-period-heading">
+                <h2 id="summary-period-heading">За какое время?</h2><p class="help">Выберите готовый период или укажите точное время.</p>
+                <fieldset class="periods"><legend>Последние</legend><div class="segments"><button data-hours="1" class="active" aria-pressed="true">Час</button><button data-hours="5" aria-pressed="false">5 часов</button><button data-hours="24" aria-pressed="false">24 часа</button><button data-hours="168" aria-pressed="false">Неделя</button></div></fieldset>
+                <div class="request-examples summary-quick-examples"><button type="button" data-summary-example="today">С начала дня</button><button type="button" data-summary-example="night">Пока я спал · 23:00–08:00</button></div>
+                <label class="check-line"><input id="summary-custom" type="checkbox"> Выбрать даты и время</label>
+                <div id="summary-range-fields" hidden><div class="summary-range-grid"><label>Начало<input id="summary-from" type="datetime-local"></label><label>Конец<input id="summary-to" type="datetime-local"></label></div><p id="summary-timezone" class="help"></p><p id="summary-period-preview" class="help" role="status"></p></div>
+                <details class="summary-natural"><summary>Задать период словами</summary><div class="summary-request"><label>За какое время собрать новости?<textarea id="summary-request" rows="2" maxlength="1000" placeholder="Пока я спал: с 23:00 вчера до 08:00 сегодня"></textarea></label><button type="button" id="parse-summary-request" class="button secondary"><span data-icon="search"></span>Применить время из запроса</button><p class="help">Распознаём даты и время в тексте. Тему выберите ниже. Ctrl + Enter — собрать сводку.</p></div></details><p id="summary-request-message" role="status" class="help summary-feedback"></p>
+              </section>
+              <section class="summary-scope-section" aria-labelledby="summary-scope-heading"><h2 id="summary-scope-heading">Что включить?</h2><label class="summary-topic-label">Тема новостей<select id="summary-topic"><option value="">Все темы</option></select></label><label class="check-line"><input id="summary-compact" type="checkbox" checked> Только главное <span>до 3 новостей на тему</span></label><p class="help">Без этой отметки включим до 5 новостей на тему. Каждый заголовок ведёт к оригиналу.</p></section>
+              <details class="summary-advanced"><summary>Дополнительные параметры</summary><div class="summary-options"><label>По какому времени отбирать новости<select id="summary-basis"><option value="published">Когда источник опубликовал новость</option><option value="received">Когда новость пришла в приложение</option></select></label><p class="help">Обычно подходит время публикации. Второй вариант поможет увидеть всё, что приложение получило за время вашего отсутствия.</p><label class="check-line"><input id="summary-ai" type="checkbox"> Пересказать с локальным ИИ <span id="ai-hint">(не настроен)</span></label><p class="help">Без ИИ получите подборку заголовков и выдержек на языке источника. ИИ можно подключить в настройках.</p></div></details>
+              <div class="summary-build"><p id="summary-selection-preview" aria-live="polite"></p><button id="generate-summary" class="button primary"><span data-icon="summary"></span>Собрать сводку</button></div>
+            </div>
+            <div class="summary-result-heading"><h2>Ваша сводка</h2><span>Из сохранённых новостей</span></div>
+            <div id="summary-output" class="summary-output"><div class="empty-state"><span class="empty-icon" data-icon="summary"></span><h2>Что произошло на рынке?</h2><p>Выберите время выше и нажмите «Собрать сводку». Здесь появится главное по выбранным темам со ссылками на оригиналы.</p></div></div>
+          </section>
+
+          <section id="settings-view" class="view" hidden>
+            <div class="page-heading"><div><h1>Настройки</h1><p>Выберите, что читать, как получать новости и какие рынки отслеживать.</p></div></div>
+            <nav class="settings-shortcuts" aria-label="Группы настроек"><button type="button" data-settings-target="reading"><span data-icon="bolt"></span>Темы и приоритеты</button><button type="button" data-settings-target="delivery"><span data-icon="globe"></span>Источники и скорость</button><button type="button" data-settings-target="markets"><span data-icon="chart"></span>Котировки и графики</button><button type="button" data-settings-target="extras"><span data-icon="summary"></span>Сводки и данные</button></nav>
+            <div class="settings-tip"><span data-icon="settings"></span><p>Начните с тем и приоритетных слов. Для бесплатной ленты API-ключ не нужен. Изменения сохраняются сами.</p></div>
+            <form id="settings-form">
+              <div class="settings-section"><h2>Приоритетные слова</h2><p class="help">Совпадение в заголовке или описании выделит новость красным. Слова через запятую. Для английских источников добавьте английское написание: Трамп, Trump, NVIDIA, Нвидиа.</p><label>Слова повышенного внимания<textarea id="priority-keywords" rows="2" placeholder="Трамп, Trump, NVIDIA, Нвидиа"></textarea></label><label class="check-line priority-flash-control"><input type="checkbox" id="priority-flash"> Короткое мигание у новых приоритетных новостей</label><p class="help">Мигает только метка, три раза. При настройке «Уменьшение анимации» мигание отключено, красная подсветка остаётся.</p></div>
+              <div class="settings-section"><h2>Темы и подтемы</h2><p class="help">Ключевые слова через запятую: достаточно совпадения одного слова в заголовке или описании. Новость может попасть в несколько тем.</p><div id="topic-editors"></div><button type="button" id="add-topic" class="button secondary"><span data-icon="plus"></span>Добавить тему</button></div>
+              <div class="settings-section"><h2>Бесплатная лента · RSS</h2><p class="help">RSS — список новостей, который публикует сайт. Приложение проверяет его с выбранной частотой. Если сайт добавил статью в RSS поздно, она придёт с задержкой. При запуске также загружаются старые статьи. Повторы объединяются.</p><div id="source-editors"></div><button type="button" id="add-source" class="button secondary"><span data-icon="plus"></span>Добавить источник RSS</button><label class="interval-label">Как часто проверять сайты<select id="poll-interval"><option value="10">Каждые 10 секунд · быстрее</option><option value="15">Каждые 15 секунд</option><option value="30">Каждые 30 секунд</option><option value="60">Каждую минуту</option><option value="120">Каждые 2 минуты</option><option value="300">Каждые 5 минут</option></select></label><p class="help">Частота проверки не равна задержке после публикации. Бесплатные RSS не гарантируют доставку за минуту.</p></div>
+              <div class="settings-section"><h2>Бегущая строка TradingView</h2><p class="help">До 20 тикеров, по одному в строке. Формат: NASDAQ:AAPL, NYSE:KO, BINANCE:BTCUSDT. Проценты и цены предоставляет TradingView.</p><label>Инструменты<textarea id="ticker-symbols" rows="5" required spellcheck="false"></textarea></label></div>
+              <div class="settings-section"><h2>Три графика · свечи 15 минут</h2><p class="help">Графики доступны в панели справа и в отдельном окне поверх других окон Windows.</p><div class="chart-inputs"><label>Первый<input id="chart-0" required placeholder="BINANCE:BTCUSDT" spellcheck="false"></label><label>Второй<input id="chart-1" required placeholder="NASDAQ:NVDA" spellcheck="false"></label><label>Третий<input id="chart-2" required placeholder="NASDAQ:TSLA" spellcheck="false"></label></div><p class="help">Данные и доступные рынки зависят от TradingView. Подписка TradingView не переносит биржевые права в публичные виджеты. Недоступный тикер замените на поддерживаемый.</p></div>
+              <div class="settings-section"><h2>Сводки с локальным ИИ</h2><p class="help">Необязательно: запустите Ollama на этом ПК и укажите установленную модель. Новости передаются только в локальную Ollama (127.0.0.1:11434). Без модели работает дайджест по темам.</p><label>Имя модели Ollama<input id="ollama-model" placeholder="Например, qwen3:8b" spellcheck="false"></label></div>
+              <div class="settings-section"><h2>Сохранность данных</h2><p class="help">Новости и настройки сохраняются в папке data рядом с приложением. Сбор продолжается после закрытия окна, пока работает локальный сервер. Во сне и при выключенном ПК сбор остановлен.</p><a class="button secondary" href="/api/export" download><span data-icon="download"></span>Экспорт новостей и настроек</a></div>
+              <details id="optional-stream" class="settings-section optional-source"><summary>Подключить быстрый поток Benzinga · необязательно</summary><div class="optional-source-body"><h2>Потоковые новости · Benzinga</h2><p class="help">WebSocket получает события без ожидания очередной проверки RSS. Требуется API-ключ с отдельным доступом к News Stream; подписка на сайт сама по себе такого доступа не гарантирует. Покрытие акций, криптовалют и других тем зависит от вашего тарифа.</p><label class="check-line"><input id="stream-enabled" type="checkbox"> Автоматически подключать поток при запуске</label><label class="check-line long"><input id="api-fallback" type="checkbox"> Резерв: опрашивать Benzinga News API</label><label class="interval-label">Как часто опрашивать News API<select id="api-interval"><option value="10">Каждые 10 секунд · около 8 640 запросов в сутки</option><option value="15">Каждые 15 секунд · около 5 760 запросов в сутки</option><option value="30">Каждые 30 секунд · около 2 880 запросов в сутки</option><option value="60">Каждую минуту · около 1 440 запросов в сутки</option></select></label><p class="help">Это обычные запросы, а не поток: к задержке Benzinga добавляется не больше выбранного интервала. Используется тот же ключ; если тариф не включает News API, приложение покажет это и будет повторять попытку раз в час. <span id="api-limits"></span></p><p class="help">Изменение сохраняется само. Кнопка сохранения ключа подключает поток сразу.</p><p id="stream-settings-state" class="help"></p><label>API-ключ News Stream<input id="stream-key" type="password" maxlength="256" autocomplete="off" spellcheck="false" placeholder="Вставьте ключ здесь — не в чат"></label><div class="stream-key-actions"><button type="button" id="save-stream-key" class="button primary">Сохранить ключ и подключить</button><button type="button" id="delete-stream-key" class="button secondary">Удалить ключ</button></div><p id="stream-key-message" class="help" role="status"></p><p class="help">Ключ шифруется Windows DPAPI для вашего пользователя и не включается в экспорт настроек. <a class="inline-link" href="https://docs.benzinga.com/ws-reference/data-websocket/get-news-stream" target="_blank" rel="noopener noreferrer">Документация News Stream</a></p><p class="help">Время доставки показывается у каждой потоковой новости. Если событие пришло позже 60 секунд, появится предупреждение. Это измерение по часам источника и ПК, а не гарантия поставщика.</p></div>
+              </details>
+<div class="settings-section" id="alerts-section" data-local-pref><h2>Сигналы о новостях</h2><p class="help">Звук и уведомление Windows о свежих новостях — не старше 10 минут. Работают, пока приложение запущено, в том числе свёрнутым в трей. Эти настройки применяются сразу и хранятся только в этом окне.</p><label>Когда сигналить<select id="alert-scope"><option value="priority">Только приоритетные слова</option><option value="attention">Приоритетные слова и мои темы</option><option value="off">Не сигналить</option></select></label><fieldset class="sound-choice"><legend>Звук</legend><div id="sound-options" class="sound-options"></div></fieldset><label class="volume-label">Громкость <output id="sound-volume-value" for="sound-volume">100%</output><input id="sound-volume" type="range" min="0" max="100" step="5" value="100"></label><label class="check-line"><input id="alert-notify" type="checkbox"> Показывать уведомление Windows</label><div class="stream-key-actions"><button type="button" id="alert-test" class="button secondary">Проверить сигнал</button></div><p id="alert-message" class="help" role="status"></p></div>
+<div class="settings-section" id="watch-section"><h2>Мои активы</h2><p class="help">Отметьте акции и монеты, за которыми следите. Нажмите на строку, чтобы выбрать, какие новости о ней важны: цена, руководство, отчёты и другое. В «Свои слова» впишите, например, имя главы компании или название продукта. Такие новости выделяются как приоритетные, по ним работают сигналы, движение цены и вкладка «Мои активы».</p><div class="watch-tools" data-local-pref><label class="watch-search-label">Поиск<input id="watch-search" type="search" placeholder="NVIDIA, BTC, Тесла…" autocomplete="off" spellcheck="false"></label><div class="watch-filter" role="group" aria-label="Показать"><button type="button" class="chip active" data-watch-filter="all" aria-pressed="true">Все</button><button type="button" class="chip" data-watch-filter="followed" aria-pressed="false">Отслеживаю <span id="watch-count"></span></button><button type="button" class="chip" data-watch-filter="stock" aria-pressed="false">Акции</button><button type="button" class="chip" data-watch-filter="crypto" aria-pressed="false">Крипто</button></div></div><ul id="watch-catalog" class="watch-catalog" aria-label="Активы"></ul><p id="watch-empty" class="help" hidden>Ничего не найдено. В каталоге около сотни популярных акций и монет.</p></div>
+<div class="settings-section" id="keyed-section" data-local-pref><h2>Быстрые источники с вашим ключом</h2><p class="help">Бесплатные сервисы, которым нужен свой аккаунт. Зарегистрируйтесь на их сайте сами, скопируйте ключ и вставьте его здесь — не в чат. Ключ шифруется Windows для вашего пользователя и отправляется только этому сервису. Новости берутся по вашим активам из приоритетных слов: BTC, ETH, SOL, NVDA.</p><div id="keyed-services" class="keyed-services"></div></div>
+<div class="save-bar"><p id="settings-message" role="status"></p><button type="submit" class="text-action" id="save-settings">Сохранить сейчас</button></div>
+            </form>
+          </section>
+        </main>
+
+        <aside class="market-panel" aria-label="Графики и источники">
+          <div class="panel-title"><h2>На радаре</h2><div><button id="popout-btn" class="icon-button" title="Открыть поверх окон Windows" aria-label="Открыть графики поверх окон Windows"><span data-icon="popout"></span></button><a class="icon-button" href="#settings" aria-label="Выбрать инструменты"><span data-icon="settings"></span></a></div></div>
+          <p class="chart-subtitle">TradingView <span>Свечи · 15 мин</span></p>
+          <div id="charts"></div>
+          <p class="market-disclaimer">Котировки могут задерживаться. Статус данных и биржи — внутри графика.</p>
+          <div class="source-panel"><h2>Источники новостей</h2><div id="source-statuses"></div><p id="last-update" class="help"></p></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <footer class="ticker-footer" aria-label="Бегущая строка котировок"><div class="ticker-label"><span data-icon="chart"></span><span>Рынки</span><button id="ticker-pause" class="icon-button" aria-label="Остановить движение котировок" aria-pressed="false"><span data-icon="pause"></span></button></div><div id="ticker-widget" class="ticker-widget"></div></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
