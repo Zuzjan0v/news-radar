@@ -6,11 +6,47 @@ News Radar is a personal news terminal for Windows. It collects market news from
 
 Everything runs on your own PC. There is no News Radar account and no News Radar server. The app only shows information: it does not trade, place orders or give investment advice.
 
-## Install
+**In short:** a local Node.js collector (RSS + optional keyed APIs) with de-duplication, an SQLite store and a live web UI, wrapped in an Electron tray app. 66 automated tests, no cloud backend, API keys encrypted with Windows DPAPI.
+
+![News feed](docs/screenshots/feed.png)
+
+| Trading sessions | Mobile width (390 px) |
+|---|---|
+| ![Trading sessions](docs/screenshots/sessions.png) | ![Feed on a narrow screen](docs/screenshots/feed-mobile.png) |
+
+Screenshots: real public news from the free feeds, a fresh data folder with no API keys, English interface.
+
+## Run from source (recommended for a first look)
+
+This runs exactly the code in this repository in your browser. No installer and no unsigned executable are involved.
+
+Requires [Node.js 24](https://nodejs.org) or newer (tested with Node.js 24.22.1 on Windows 11).
+
+```powershell
+git clone https://github.com/Zuzjan0v/news-radar.git
+cd news-radar
+npm ci
+npm test
+npm start
+```
+
+Then open `http://127.0.0.1:47835`. The server listens only on your own PC. To keep a trial run separate from an installed copy, set a different data folder and port first, for example `$env:NR_DATA_DIR="$PWD\trial-data"; $env:NR_PORT="47836"`. Stop the server with Ctrl+C.
+
+The Electron window and tray icon (`desktop/`) are not needed for this; they are part of the installer.
+
+## Install (Windows installer)
+
+**The installer is not code-signed.** It is a hobby project, so Windows SmartScreen may warn about an unknown publisher. If you are not comfortable running an unsigned installer, use **Run from source** above.
 
 1. Download [NewsRadar-Setup-1.7.0.exe](https://github.com/Zuzjan0v/news-radar/raw/main/installer/NewsRadar-Setup-1.7.0.exe) (129 MB).
-2. Run it. The installer is not code-signed, so Windows may warn about an unknown publisher: choose **More info**, then **Run anyway**. Administrator rights are not needed. The installer itself is in Russian.
-3. Start **News Radar** from the Start menu.
+2. Check the file before running it. The SHA-256 must match:
+   ```powershell
+   Get-FileHash .\NewsRadar-Setup-1.7.0.exe -Algorithm SHA256
+   # 997A5CA1FD7D6D62684B99989216D77DE07F4ED7AD6675A4DE2573D840F3FA5A
+   ```
+   You can also scan it with Microsoft Defender (right-click → Scan with Microsoft Defender).
+3. Run it. Administrator rights are not needed. The installer itself is in Russian.
+4. Start **News Radar** from the Start menu.
 
 You need 64-bit Windows and an internet connection. Chrome and Node.js do not have to be installed; the app brings its own copies of what it needs.
 
@@ -112,7 +148,24 @@ npm install
 npm start
 ```
 
-Then open `http://127.0.0.1:47835`. Run the tests with `npm test`.
+Then open `http://127.0.0.1:47835`.
+
+### Tests
+
+`npm test` runs Node's built-in test runner over `tests/*.test.mjs` — offline, with no API keys. It covers the HTTP API, feed parsing and de-duplication, followed assets, price-move timing, calendars and market sessions, the Benzinga/Finnhub/CryptoPanic clients (against local fixtures), summaries and translation safeguards.
+
+Actual result on this code (Windows 11, Node.js 24.22.1):
+
+```
+ℹ tests 66
+ℹ pass 66
+ℹ fail 0
+ℹ duration_ms ~1000
+```
+
+### Version numbers
+
+The installer is **1.7.0** (set in `tools/installer.iss` and `tools/build-installer.ps1`). The source package and the local API still report **1.4.0** (`package.json`, `desktop/package.json`, `/api/health` and `/api/status` in `server.mjs`): the installer version was raised for each build, but these strings were never updated.
 
 | Path | Contents |
 |---|---|

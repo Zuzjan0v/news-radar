@@ -385,7 +385,7 @@ const server = http.createServer(async (req,res) => {
       }
       return json(res,{moves,source:'Binance (крипто), Yahoo Finance (акции); минутные цены закрытия'});
     }
-    if (path === '/api/events' && req.method === 'GET') {
+    if (path === '/api/upcoming-events' && req.method === 'GET') {
       return json(res,{events:upcomingEvents(Date.now()).slice(0,20)});
     }
     if (path === '/api/reactions' && req.method === 'GET') {

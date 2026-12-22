@@ -853,7 +853,7 @@ function renderNextEvent(){
   node.hidden=false;node.textContent=eventText(next,now);node.classList.toggle('soon',next.timeKnown&&next.at-now<=3600000&&next.at>now);
   node.title=upcoming.slice(0,8).map(e=>`${eventText(e,now)}${e.details?.length?' — '+e.details.join(', '):''}\nИсточник: ${e.source}`).join('\n\n');
 }
-async function loadEvents(){try{upcoming=(await api('/api/events')).events;renderNextEvent();}catch{}}
+async function loadEvents(){try{upcoming=(await api('/api/upcoming-events')).events;renderNextEvent();}catch{}}
 void loadEvents();setInterval(()=>void loadEvents(),5*60000);setInterval(renderNextEvent,30000);
 function onEventSoon(packet){
   beep(true);
